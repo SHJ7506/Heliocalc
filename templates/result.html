@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Comparison Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container wide-container">
+        <header>
+            <div class="logo">
+                <span class="sun-icon">☀️</span>
+                <h1>Solar Panel Tracker</h1>
+            </div>
+            <p class="subtitle">Your Energy Comparison Analysis</p>
+        </header>
+
+        <main>
+            <!-- GRAPH 1: Current Usage -->
+            <section class="result-section">
+                <h2>📊 Your Current Electricity Usage</h2>
+                <div class="graph-container">
+                    <img src="{{ url_for('static', filename='graphs/current_usage.png') }}?t={{ range(1000000) | random }}" 
+                         alt="Current Power Consumption and Bills" 
+                         class="graph-image">
+                </div>
+            </section>
+
+            <!-- Current Usage Stats -->
+            <section class="stats-section">
+                <h2>⚡ Current Usage Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card highlight-red">
+                        <span class="stat-icon">⚡</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Power Used</span>
+                            <span class="stat-value">{{ stats.total_power }} kWh</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card highlight-red">
+                        <span class="stat-icon">💸</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Bills Paid</span>
+                            <span class="stat-value">₹{{ stats.total_bill }}</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">📊</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Avg Monthly Power</span>
+                            <span class="stat-value">{{ stats.avg_power }} kWh</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">💰</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Avg Monthly Bill</span>
+                            <span class="stat-value">₹{{ stats.avg_bill }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <div class="section-divider">
+                <span>⬇️ See what happens with Solar Panels ⬇️</span>
+            </div>
+
+            <!-- GRAPH 2: With Solar Panel -->
+            <section class="result-section solar-section">
+                <h2>☀️ With Solar Panel Installation</h2>
+                <div class="graph-container solar-graph">
+                    <img src="{{ url_for('static', filename='graphs/solar_savings.png') }}?t={{ range(1000000) | random }}" 
+                         alt="Solar Panel Savings Comparison" 
+                         class="graph-image">
+                </div>
+            </section>
+
+            <!-- Solar Savings Stats -->
+            <section class="stats-section">
+                <h2>🌟 Your Potential Savings with Solar</h2>
+                <div class="stats-grid">
+                    <div class="stat-card highlight-green">
+                        <span class="stat-icon">⚡</span>
+                        <div class="stat-info">
+                            <span class="stat-label">New Grid Power</span>
+                            <span class="stat-value">{{ stats.solar_total_power }} kWh</span>
+                            <span class="stat-detail">70% less than before!</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card highlight-green">
+                        <span class="stat-icon">💰</span>
+                        <div class="stat-info">
+                            <span class="stat-label">New Total Bills</span>
+                            <span class="stat-value">₹{{ stats.solar_total_bill }}</span>
+                            <span class="stat-detail">70% less than before!</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card savings-card">
+                        <span class="stat-icon">🎉</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Power You Save</span>
+                            <span class="stat-value big-value">{{ stats.power_savings }} kWh</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card savings-card">
+                        <span class="stat-icon">💸</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Money You Save</span>
+                            <span class="stat-value big-value">₹{{ stats.bill_savings }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Box -->
+            <section class="summary-box">
+                <h3>🌞 Summary: Why Go Solar?</h3>
+                <div class="summary-content">
+                    <p><strong>Current 5-Month Bill:</strong> ₹{{ stats.total_bill }}</p>
+                    <p><strong>With Solar Panels:</strong> ₹{{ stats.solar_total_bill }}</p>
+                    <p class="highlight"><strong>🎉 You Save: ₹{{ stats.bill_savings }} ({{ stats.savings_percent }}% reduction!)</strong></p>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">← Enter New Data</a>
+                <button onclick="window.print()" class="btn btn-secondary">🖨️ Print Report</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>☀️ Solar Panel Tracker © 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

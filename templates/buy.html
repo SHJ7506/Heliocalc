@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy Solar Package</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #fff9db, #fff3b0);
+            font-family: Arial;
+        }
+
+        .box {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: orange;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>☀ Place Solar Order</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+
+        <select name="package" required>
+            <option value="">Select Package</option>
+            <option value="5kW">5kW System – ₹3,00,000</option>
+            <option value="10kW">10kW System – ₹5,50,000</option>
+            <option value="15kW">15kW System – ₹8,00,000</option>
+        </select>
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Heliocalc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><div class="logo-icon">&#9728;</div> Heliocalc</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/residential">Residential Solar</a></li>
+                            <li><a class="dropdown-item" href="/commercial">Commercial Solar</a></li>
+                            <li><a class="dropdown-item" href="/industrial">Industrial Solar</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/team">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="/login" class="btn btn-outline-nav">Sign In</a>
+                    <a href="/signup" class="btn btn-quote">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="section-tag">Help Center</div>
+            <h1>Frequently Asked <span class="highlight">Questions</span></h1>
+            <p>Find answers to common questions about our solar solutions and services.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How much does a solar installation cost?</button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Costs vary based on system size, roof type, and location. Residential systems typically range from $15,000-$35,000 before incentives. The federal ITC can reduce this by 30%. Contact us for a free personalized quote.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How long does installation take?</button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Residential installations typically take 1-3 days. Commercial projects may take 1-4 weeks depending on system size. The permitting process usually takes 2-4 weeks before installation begins.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Do you offer financing?</button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Yes, we offer multiple financing options including solar loans, leases, and PPAs. Many customers achieve $0 down with monthly payments lower than their current electricity bill.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">What happens during a power outage?</button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Standard grid-tied systems shut down during outages for safety. With battery storage (like Tesla Powerwall), your home can continue running on stored solar energy during outages.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 rounded-3 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">What maintenance is required?</button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">Solar panels require minimal maintenance. We recommend an annual inspection and occasional cleaning. Our monitoring system alerts us to any performance issues automatically.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4"><div class="footer-logo"><div class="footer-logo-icon">&#9728;</div><div class="footer-logo-text">Heliocalc</div></div><p>Leading the renewable energy revolution with innovative solar solutions.</p></div>
+                <div class="col-6 col-lg-2"><h5>Solutions</h5><ul class="list-unstyled"><li><a href="/residential">Residential Solar</a></li><li><a href="/commercial">Commercial Solar</a></li><li><a href="/industrial">Industrial Solar</a></li><li><a href="#">Battery Storage</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Company</h5><ul class="list-unstyled"><li><a href="/about">About Us</a></li><li><a href="/team">Our Team</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Support</h5><ul class="list-unstyled"><li><a href="/faq">FAQ</a></li><li><a href="/warranty">Warranty Info</a></li><li><a href="/contact">Contact Support</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Account</h5><ul class="list-unstyled"><li><a href="/login">Sign In</a></li><li><a href="/signup">Sign Up</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Heliocalc. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('scroll', () => { document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50); });
+    </script>
+</body>
+</html>

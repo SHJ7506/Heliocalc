@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Heliocalc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><div class="logo-icon">&#9728;</div> Heliocalc</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/residential">Residential Solar</a></li>
+                            <li><a class="dropdown-item" href="/commercial">Commercial Solar</a></li>
+                            <li><a class="dropdown-item" href="/industrial">Industrial Solar</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="/team">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="/login" class="btn btn-outline-nav">Sign In</a>
+                    <a href="/signup" class="btn btn-quote">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="section-tag">Meet the Experts</div>
+            <h1>Our <span class="highlight">Team</span></h1>
+            <p>Decades of combined experience in solar design, installation, and customer care.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="feature-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;background:var(--gradient-warm);font-size:2rem;color:white;">MK</div>
+                        <h3>Manav Kot</h3>
+                        <p class="text-warning fw-semibold mb-2">CEO & Founder</p>
+                        <p>15+ years in renewable energy. Former solar engineer. Leads company strategy and partnerships.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="feature-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;background:var(--gradient-warm);font-size:2rem;color:white;">SJ</div>
+                        <h3>Siddharth Jani</h3>
+                        <p class="text-warning fw-semibold mb-2">VP of Operations</p>
+                        <p>Manages installation crews and ensures every project meets our quality standards.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="feature-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;background:var(--gradient-warm);font-size:2rem;color:white;">JM</div>
+                        <h3>Jyot Makvana</h3>
+                        <p class="text-warning fw-semibold mb-2">Chief Technical Officer</p>
+                        <p>NABCEP certified. Oversees system design, engineering, and technology integration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--off-white);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center fade-up">
+                    <div class="section-tag">Careers</div>
+                    <h2 class="mb-3">Join Our <span class="highlight">Team</span></h2>
+                    <p class="text-muted mb-4">We're always looking for talented people. NABCEP certifications, electrical experience, and a passion for clean energy are valued.</p>
+                    <a href="mailto:careers@heliocalc.com" class="btn btn-primary-custom"><i class="bi bi-envelope"></i> careers@heliocalc.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4"><div class="footer-logo"><div class="footer-logo-icon">&#9728;</div><div class="footer-logo-text">Heliocalc</div></div><p>Leading the renewable energy revolution with innovative solar solutions that transform homes and businesses worldwide.</p></div>
+                <div class="col-6 col-lg-2"><h5>Solutions</h5><ul class="list-unstyled"><li><a href="/residential">Residential Solar</a></li><li><a href="/commercial">Commercial Solar</a></li><li><a href="/industrial">Industrial Solar</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Company</h5><ul class="list-unstyled"><li><a href="/about">About Us</a></li><li><a href="/team">Our Team</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Support</h5><ul class="list-unstyled"><li><a href="/faq">FAQ</a></li><li><a href="/warranty">Warranty Info</a></li><li><a href="/contact">Contact Support</a></li></ul></div>
+                <div class="col-6 col-lg-2"><h5>Account</h5><ul class="list-unstyled"><li><a href="/login">Sign In</a></li><li><a href="/signup">Sign Up</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Heliocalc. All rights reserved. Powering a sustainable future with solar energy.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        window.addEventListener('scroll', () => { document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50); });
+    </script>
+</body>
+</html>

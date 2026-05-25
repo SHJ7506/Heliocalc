@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Data Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="sun-icon-wrapper">
+                    <span class="sun-icon">☀️</span>
+                    <div class="sun-rays"></div>
+                </div>
+                <h1>Solar Panel Tracker</h1>
+            </div>
+            <p class="subtitle">Smart Energy Analysis & Savings Calculator</p>
+        </header>
+
+        <main>
+            <form id="solarForm" action="{{ url_for('generate_graph') }}" method="POST">
+                <!-- Global Settings Card -->
+                <div class="settings-card">
+                    <h3>⚙️ Settings</h3>
+                    <div class="settings-row">
+                        <label for="powerUnit">Power Unit:</label>
+                        <select id="powerUnit" name="powerUnit" class="unit-select">
+                            <option value="kWh">kWh (Kilowatt Hour)</option>
+                            <option value="Wh">Wh (Watt Hour)</option>
+                            <option value="MWh">MWh (Megawatt Hour)</option>
+                            <option value="Units">Units</option>
+                        </select>
+                        <span class="unit-badge" id="selectedUnitBadge">kWh</span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>📊 Enter 5 Months Data</h2>
+                    <p class="info-text">Select month, enter power consumption (<span class="dynamic-unit">kWh</span>) and bill amount (₹)</p>
+                </div>
+
+                <div class="data-grid">
+                    <!-- Month 1 -->
+                    <div class="month-card">
+                        <label class="month-label">Month 1</label>
+                        <select id="month1" name="month1" required>
+                            <option value="">-- Select Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <input type="number" id="value1" name="value1" placeholder="Power" step="0.01" min="0" required class="power-input">
+                        <input type="number" id="bill1" name="bill1" placeholder="Bill Amount (₹)" step="0.01" min="0" required>
+                        <span class="error-msg" id="error1"></span>
+                    </div>
+
+                    <!-- Month 2 -->
+                    <div class="month-card">
+                        <label class="month-label">Month 2</label>
+                        <select id="month2" name="month2" required>
+                            <option value="">-- Select Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <input type="number" id="value2" name="value2" placeholder="Power" step="0.01" min="0" required class="power-input">
+                        <input type="number" id="bill2" name="bill2" placeholder="Bill Amount (₹)" step="0.01" min="0" required>
+                        <span class="error-msg" id="error2"></span>
+                    </div>
+
+                    <!-- Month 3 -->
+                    <div class="month-card">
+                        <label class="month-label">Month 3</label>
+                        <select id="month3" name="month3" required>
+                            <option value="">-- Select Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <input type="number" id="value3" name="value3" placeholder="Power" step="0.01" min="0" required class="power-input">
+                        <input type="number" id="bill3" name="bill3" placeholder="Bill Amount (₹)" step="0.01" min="0" required>
+                        <span class="error-msg" id="error3"></span>
+                    </div>
+
+                    <!-- Month 4 -->
+                    <div class="month-card">
+                        <label class="month-label">Month 4</label>
+                        <select id="month4" name="month4" required>
+                            <option value="">-- Select Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <input type="number" id="value4" name="value4" placeholder="Power" step="0.01" min="0" required class="power-input">
+                        <input type="number" id="bill4" name="bill4" placeholder="Bill Amount (₹)" step="0.01" min="0" required>
+                        <span class="error-msg" id="error4"></span>
+                    </div>
+
+                    <!-- Month 5 -->
+                    <div class="month-card">
+                        <label class="month-label">Month 5</label>
+                        <select id="month5" name="month5" required>
+                            <option value="">-- Select Month --</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <input type="number" id="value5" name="value5" placeholder="Power" step="0.01" min="0" required class="power-input">
+                        <input type="number" id="bill5" name="bill5" placeholder="Bill Amount (₹)" step="0.01" min="0" required>
+                        <span class="error-msg" id="error5"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear All</button>
+                    <button type="submit" class="btn btn-primary">Generate Comparison</button>
+                </div>
+            </form>
+        </main>
+
+        <footer>
+            <p>☀️ Solar Panel Tracker © 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Power Unit Synchronization
+        const powerUnitSelect = document.getElementById('powerUnit');
+        const unitBadge = document.getElementById('selectedUnitBadge');
+        const dynamicUnits = document.querySelectorAll('.dynamic-unit');
+        const powerInputs = document.querySelectorAll('.power-input');
+
+        function updatePowerUnit() {
+            const selectedUnit = powerUnitSelect.value;
+            
+            // Update badge
+            unitBadge.textContent = selectedUnit;
+            unitBadge.classList.add('badge-animate');
+            setTimeout(() => unitBadge.classList.remove('badge-animate'), 300);
+            
+            // Update all dynamic unit texts
+            dynamicUnits.forEach(el => {
+                el.textContent = selectedUnit;
+            });
+            
+            // Update all power input placeholders
+            powerInputs.forEach(input => {
+                input.placeholder = `Power (${selectedUnit})`;
+            });
+        }
+
+        powerUnitSelect.addEventListener('change', updatePowerUnit);
+        
+        // Initialize on page load
+        updatePowerUnit();
+
+        // JavaScript Validation
+        document.getElementById('solarForm').addEventListener('submit', function(e) {
+            let isValid = true;
+            const selectedMonths = [];
+            
+            // Clear previous errors
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('error' + i).textContent = '';
+                document.getElementById('month' + i).classList.remove('input-error');
+                document.getElementById('value' + i).classList.remove('input-error');
+                document.getElementById('bill' + i).classList.remove('input-error');
+            }
+
+            // Validate each month
+            for (let i = 1; i <= 5; i++) {
+                const monthSelect = document.getElementById('month' + i);
+                const valueInput = document.getElementById('value' + i);
+                const billInput = document.getElementById('bill' + i);
+                const errorSpan = document.getElementById('error' + i);
+                
+                const monthName = monthSelect.value;
+                const powerValue = valueInput.value.trim();
+                const billValue = billInput.value.trim();
+
+                // Check if month is selected
+                if (monthName === '') {
+                    errorSpan.textContent = 'Please select a month';
+                    monthSelect.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+
+                // Check for duplicate months
+                if (selectedMonths.includes(monthName)) {
+                    errorSpan.textContent = 'Month already selected. Choose different month.';
+                    monthSelect.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+                selectedMonths.push(monthName);
+
+                // Check if power value is empty
+                if (powerValue === '') {
+                    errorSpan.textContent = 'Power consumption is required';
+                    valueInput.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+
+                // Check if power value is negative
+                const numPower = parseFloat(powerValue);
+                if (isNaN(numPower) || numPower < 0) {
+                    errorSpan.textContent = '⚠️ Power cannot be negative! Enter positive value.';
+                    valueInput.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+
+                // Check if power is within reasonable range
+                if (numPower > 10000) {
+                    errorSpan.textContent = 'Power value too high (max 10000 kWh)';
+                    valueInput.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+
+                // Check if bill amount is empty
+                if (billValue === '') {
+                    errorSpan.textContent = 'Bill amount is required';
+                    billInput.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+
+                // Check if bill amount is negative
+                const numBill = parseFloat(billValue);
+                if (isNaN(numBill) || numBill < 0) {
+                    errorSpan.textContent = '⚠️ Bill amount cannot be negative!';
+                    billInput.classList.add('input-error');
+                    isValid = false;
+                    continue;
+                }
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+                // Scroll to first error
+                const firstError = document.querySelector('.input-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Clear form function
+        function clearForm() {
+            document.getElementById('solarForm').reset();
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('error' + i).textContent = '';
+                document.getElementById('month' + i).classList.remove('input-error');
+                document.getElementById('value' + i).classList.remove('input-error');
+                document.getElementById('bill' + i).classList.remove('input-error');
+            }
+        }
+
+        // Real-time validation - prevent negative values while typing
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function() {
+                // Remove error styling
+                this.classList.remove('input-error');
+                const cardIndex = this.id.replace(/\D/g, '');
+                const errorSpan = document.getElementById('error' + cardIndex);
+                if (errorSpan) {
+                    errorSpan.textContent = '';
+                }
+                
+                // Check for negative value in real-time
+                if (parseFloat(this.value) < 0) {
+                    this.classList.add('input-error');
+                    if (this.id.includes('value')) {
+                        errorSpan.textContent = '⚠️ Power cannot be negative!';
+                    } else if (this.id.includes('bill')) {
+                        errorSpan.textContent = '⚠️ Bill cannot be negative!';
+                    }
+                }
+            });
+
+            // Prevent typing negative sign
+            input.addEventListener('keydown', function(e) {
+                if (e.key === '-') {
+                    e.preventDefault();
+                    const cardIndex = this.id.replace(/\D/g, '');
+                    const errorSpan = document.getElementById('error' + cardIndex);
+                    if (errorSpan) {
+                        errorSpan.textContent = '⚠️ Negative values not allowed!';
+                        this.classList.add('input-error');
+                    }
+                }
+            });
+        });
+
+        // Real-time validation for select
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', function() {
+                this.classList.remove('input-error');
+                const cardIndex = this.id.replace(/\D/g, '');
+                const errorSpan = document.getElementById('error' + cardIndex);
+                if (errorSpan) {
+                    errorSpan.textContent = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
